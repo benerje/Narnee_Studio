@@ -19,6 +19,8 @@ interface StoreContextValue {
   isWishlisted: (productId: string) => boolean;
   cartItemsDetailed: Array<CartItem & { name: string; price: number; image: string }>;
   cartTotal: number;
+  cartPulse: number;
+  lastAddedQty: number;
   toasts: Toast[];
   showToast: (message: string) => void;
   dismissToast: (id: number) => void;
@@ -36,6 +38,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [cartPulse, setCartPulse] = useState(0);
+  const [lastAddedQty, setLastAddedQty] = useState(1);
 
   const showToast = useCallback((message: string) => {
     const id = Date.now() + Math.random();
@@ -57,6 +61,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       }
       return [...prev, { productId, quantity: qty }];
     });
+    setLastAddedQty(qty);
+    setCartPulse((n) => n + 1);
     const p = products.find((x) => x.id === productId);
     showToast(p ? `"${p.name}" added to your bag` : 'Added to your bag');
   }, [setCart, showToast]);
@@ -98,7 +104,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const value: StoreContextValue = {
     cart, wishlist, cartCount, addToCart, removeFromCart, toggleWishlist, isWishlisted,
-    cartItemsDetailed, cartTotal, toasts, showToast, dismissToast, isCartOpen, setIsCartOpen,
+    cartItemsDetailed, cartTotal, cartPulse, lastAddedQty, toasts, showToast, dismissToast, isCartOpen, setIsCartOpen,
     searchQuery, setSearchQuery,
   };
 

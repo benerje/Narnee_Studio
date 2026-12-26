@@ -19,12 +19,13 @@ const navLinks = [
 ];
 
 export default function Header() {
-  const { cartCount, wishlist, setIsCartOpen } = useStore();
+  const { cartCount, wishlist, setIsCartOpen, cartPulse, lastAddedQty } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchValue, setSearchValue] = useState('');
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [showPlusOne, setShowPlusOne] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const searchRef = useRef<HTMLInputElement>(null);
@@ -41,6 +42,13 @@ export default function Header() {
     setActiveMega(null);
     setSearchOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (cartPulse === 0) return;
+    setShowPlusOne(true);
+    const t = window.setTimeout(() => setShowPlusOne(false), 1100);
+    return () => window.clearTimeout(t);
+  }, [cartPulse]);
 
   useEffect(() => {
     if (searchOpen) searchRef.current?.focus();
@@ -164,11 +172,37 @@ export default function Header() {
                 className="p-2 sm:p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all relative"
                 aria-label={`Shopping bag, ${cartCount} items`}
               >
-                <ShoppingBag size={20} />
+                <motion.span
+                  key={cartPulse}
+                  animate={cartPulse > 0 ? { scale: [1, 1.18, 1], rotate: [0, -6, 0] } : undefined}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                  className="inline-flex"
+                >
+                  <ShoppingBag size={20} />
+                </motion.span>
+                <AnimatePresence>
+                  {showPlusOne && (
+                    <motion.span
+                      key={cartPulse}
+                      initial={{ opacity: 0, y: 6, scale: 0.7 }}
+                      animate={{ opacity: 1, y: -18, scale: 1 }}
+                      exit={{ opacity: 0, y: -26, scale: 0.8 }}
+                      transition={{ duration: 0.5, ease: 'easeOut' }}
+                      className="pointer-events-none absolute -left-2 top-1 px-2 py-[3px] rounded-full bg-espresso text-pearl text-[10px] font-semibold shadow-soft"
+                    >
+                      +{lastAddedQty}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
                 {cartCount > 0 && (
-                  <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+                  <motion.span
+                    key={`badge-${cartPulse}`}
+                    animate={cartPulse > 0 ? { scale: [1, 1.3, 1] } : undefined}
+                    transition={{ duration: 0.32, ease: 'easeOut' }}
+                    className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center"
+                  >
                     {cartCount}
-                  </span>
+                  </motion.span>
                 )}
               </button>
             </div>
