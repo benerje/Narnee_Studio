@@ -32,6 +32,7 @@ export default function ShopPage() {
   const occasion = params.get('occasion') || '';
   const sort = params.get('sort') || '';
   const cat = params.get('category') || '';
+  const discountsOnly = params.get('discounts') === 'true';
   const [query, setQuery] = useState(q);
   const [quickView, setQuickView] = useState<Product | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -45,6 +46,9 @@ export default function ShopPage() {
       list = list.filter((p) =>
         [p.name, p.category, p.description].join(' ').toLowerCase().includes(term)
       );
+    }
+    if (discountsOnly) {
+      list = list.filter((p) => p.originalPrice && p.originalPrice > p.price);
     }
     if (occasion && occasionMap[occasion]) {
       const allowed = occasionMap[occasion];
@@ -69,7 +73,7 @@ export default function ShopPage() {
       list.sort((a, b) => b.price - a.price);
     }
     return list;
-  }, [q, occasion, cat, sort]);
+  }, [q, occasion, cat, sort, discountsOnly]);
 
   const updateParam = (key: string, value: string) => {
     const next = new URLSearchParams(params);
@@ -80,7 +84,7 @@ export default function ShopPage() {
 
   const clearAll = () => setParams({});
 
-  const activeFiltersCount = [q, occasion, cat, sort].filter(Boolean).length;
+  const activeFiltersCount = [q, occasion, cat, sort, discountsOnly ? '1' : ''].filter(Boolean).length;
 
   return (
     <motion.main
@@ -94,10 +98,12 @@ export default function ShopPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <p className="text-xs tracking-[0.25em] uppercase text-mutedrose font-semibold mb-3">NarneeStudio</p>
           <h1 className="font-heading text-4xl sm:text-5xl text-espresso">
-            {occasion ? `Gifts for ${occasionLabels[occasion] || 'Every Occasion'}` : q ? `Search results` : 'Shop All Creations'}
+            {discountsOnly ? 'Special Discounts' : occasion ? `Gifts for ${occasionLabels[occasion] || 'Every Occasion'}` : q ? `Search results` : 'Shop All Creations'}
           </h1>
           <p className="mt-4 text-espresso/70 max-w-2xl leading-relaxed">
-            {q
+            {discountsOnly
+              ? 'Beautiful handmade creations with special offer pricing — for a limited time.'
+              : q
               ? `Showing results for "${q}".`
               : 'Explore our full collection of handmade art, personalized gifts, and beautiful keepsakes.'}
           </p>
@@ -153,6 +159,16 @@ export default function ShopPage() {
           <aside className={`${showFilters ? 'block' : 'hidden'} lg:block lg:col-span-3`}>
             <div className="bg-white/70 border border-taupe/30 rounded-2xl p-6 sticky top-28">
               <h2 className="font-heading text-xl text-espresso mb-5">Filter</h2>
+
+              <div className="mb-6">
+                <p className="text-xs tracking-[0.18em] uppercase text-espresso/60 font-semibold mb-3">Offers</p>
+                <button
+                  onClick={() => updateParam('discounts', discountsOnly ? '' : 'true')}
+                  className={`block text-sm text-left w-full py-1 transition-colors ${discountsOnly ? 'text-mutedrose font-medium' : 'text-espresso/75 hover:text-mutedrose'}`}
+                >
+                  {discountsOnly ? '✓ Showing Discounts Only' : 'Show Discounts Only'}
+                </button>
+              </div>
 
               <div className="mb-6">
                 <p className="text-xs tracking-[0.18em] uppercase text-espresso/60 font-semibold mb-3">Category</p>
