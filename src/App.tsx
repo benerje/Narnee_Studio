@@ -35,7 +35,7 @@ export default function App() {
       <Header />
       <CartDrawer />
       <Toasts />
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="sync">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
