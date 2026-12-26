@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Heart, Eye, ShoppingBag } from 'lucide-react';
+import { Heart, Eye, ShoppingBag, Minus, Plus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Product } from '../../types';
 import { useStore } from '../../hooks/useStore';
@@ -11,8 +11,9 @@ interface Props {
 }
 
 export default function ProductCard({ product, onQuickView }: Props) {
-  const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const { addToCart, decrementFromCart, getCartQuantity, toggleWishlist, isWishlisted } = useStore();
   const wished = isWishlisted(product.id);
+  const qty = getCartQuantity(product.id);
   const [imgLoaded, setImgLoaded] = useState(false);
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
@@ -79,12 +80,37 @@ export default function ProductCard({ product, onQuickView }: Props) {
             >
               <Eye size={15} /> Quick View
             </button>
-            <button
-              onClick={() => addToCart(product.id)}
-              className="flex-1 bg-dusty text-white py-3 rounded-full text-xs font-semibold tracking-wide hover:bg-mutedrose transition-colors flex items-center justify-center gap-2 shadow-sm"
-            >
-              <ShoppingBag size={15} /> Add to Bag
-            </button>
+            {qty > 0 ? (
+              <motion.div
+                initial={{ scale: 0.94, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.2 }}
+                className="flex-1 bg-dusty text-white rounded-full flex items-center justify-between px-1.5 py-1 shadow-sm"
+              >
+                <button
+                  onClick={() => decrementFromCart(product.id)}
+                  aria-label={`Decrease quantity of ${product.name}`}
+                  className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+                >
+                  <Minus size={14} />
+                </button>
+                <span className="text-sm font-semibold tabular-nums px-2" aria-live="polite">{qty}</span>
+                <button
+                  onClick={() => addToCart(product.id)}
+                  aria-label={`Increase quantity of ${product.name}`}
+                  className="w-7 h-7 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+                >
+                  <Plus size={14} />
+                </button>
+              </motion.div>
+            ) : (
+              <button
+                onClick={() => addToCart(product.id)}
+                className="flex-1 bg-dusty text-white py-3 rounded-full text-xs font-semibold tracking-wide hover:bg-mutedrose transition-colors flex items-center justify-center gap-2 shadow-sm"
+              >
+                <ShoppingBag size={15} /> Add to Bag
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -110,14 +136,34 @@ export default function ProductCard({ product, onQuickView }: Props) {
           >
             View
           </button>
-          <button
-            onClick={() => addToCart(product.id)}
-            className="flex-1 bg-dusty text-white py-2 sm:py-2.5 rounded-full text-[11px] font-medium hover:bg-mutedrose transition-colors inline-flex items-center justify-center gap-1"
-            aria-label={`Add ${product.name} to bag`}
-          >
-            <ShoppingBag size={13} />
-            <span>Add</span>
-          </button>
+          {qty > 0 ? (
+            <div className="flex-1 bg-dusty text-white rounded-full flex items-center justify-between px-1 py-0.5 sm:py-1">
+              <button
+                onClick={() => decrementFromCart(product.id)}
+                aria-label={`Decrease quantity of ${product.name}`}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+              >
+                <Minus size={13} />
+              </button>
+              <span className="text-[11px] sm:text-xs font-semibold tabular-nums" aria-live="polite">{qty}</span>
+              <button
+                onClick={() => addToCart(product.id)}
+                aria-label={`Increase quantity of ${product.name}`}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+              >
+                <Plus size={13} />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => addToCart(product.id)}
+              className="flex-1 bg-dusty text-white py-2 sm:py-2.5 rounded-full text-[11px] font-medium hover:bg-mutedrose transition-colors inline-flex items-center justify-center gap-1"
+              aria-label={`Add ${product.name} to bag`}
+            >
+              <ShoppingBag size={13} />
+              <span>Add</span>
+            </button>
+          )}
         </div>
       </div>
     </motion.article>

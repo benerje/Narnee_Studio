@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Heart, ShoppingBag, Star } from 'lucide-react';
+import { X, Heart, ShoppingBag, Star, Minus, Plus } from 'lucide-react';
 import type { Product } from '../../types';
 import { useStore } from '../../hooks/useStore';
 import { formatPrice } from '../../utils/format';
@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function QuickViewModal({ product, onClose }: Props) {
-  const { addToCart, toggleWishlist, isWishlisted } = useStore();
+  const { addToCart, decrementFromCart, getCartQuantity, toggleWishlist, isWishlisted } = useStore();
 
   useEffect(() => {
     if (!product) return;
@@ -25,6 +25,7 @@ export default function QuickViewModal({ product, onClose }: Props) {
   }, [product, onClose]);
 
   const wished = product ? isWishlisted(product.id) : false;
+  const qty = product ? getCartQuantity(product.id) : 0;
 
   return (
     <AnimatePresence>
@@ -91,12 +92,32 @@ export default function QuickViewModal({ product, onClose }: Props) {
               )}
 
               <div className="flex gap-3 mt-auto">
-                <button
-                  onClick={() => { addToCart(product.id); onClose(); }}
-                  className="flex-1 bg-dusty text-white py-3.5 rounded-full font-medium hover:bg-mutedrose transition-colors flex items-center justify-center gap-2"
-                >
-                  <ShoppingBag size={18} /> Add to Bag
-                </button>
+                {qty > 0 ? (
+                  <div className="flex-1 h-14 bg-dusty text-white rounded-full flex items-center justify-between px-2">
+                    <button
+                      onClick={() => decrementFromCart(product.id)}
+                      aria-label={`Decrease quantity of ${product.name}`}
+                      className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+                    >
+                      <Minus size={18} />
+                    </button>
+                    <span className="font-semibold text-lg tabular-nums" aria-live="polite">{qty}</span>
+                    <button
+                      onClick={() => addToCart(product.id)}
+                      aria-label={`Increase quantity of ${product.name}`}
+                      className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 transition-colors flex items-center justify-center"
+                    >
+                      <Plus size={18} />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => addToCart(product.id)}
+                    className="flex-1 bg-dusty text-white py-3.5 rounded-full font-medium hover:bg-mutedrose transition-colors flex items-center justify-center gap-2"
+                  >
+                    <ShoppingBag size={18} /> Add to Bag
+                  </button>
+                )}
                 <button
                   onClick={() => toggleWishlist(product.id)}
                   aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
