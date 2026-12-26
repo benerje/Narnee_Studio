@@ -38,20 +38,20 @@ export default function ProductCard({ product, onQuickView }: Props) {
         />
 
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-2">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1.5 sm:gap-2">
           {product.isNew && (
-            <span className="px-3 py-1 bg-pearl/95 text-espresso text-[10px] font-semibold tracking-[0.15em] uppercase rounded-full shadow-sm">
+            <span className="px-2 sm:px-3 py-1 bg-pearl/95 text-espresso text-[9px] sm:text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full shadow-sm">
               New
             </span>
           )}
           {discount > 0 && (
-            <span className="px-3 py-1 bg-dusty text-white text-[10px] font-semibold tracking-[0.1em] uppercase rounded-full shadow-sm">
+            <span className="px-2 sm:px-3 py-1 bg-dusty text-white text-[9px] sm:text-[10px] font-semibold tracking-[0.1em] uppercase rounded-full shadow-sm">
               {discount}% Off
             </span>
           )}
           {product.personalized && !product.isNew && discount === 0 && (
-            <span className="px-3 py-1 bg-pearl/95 text-mutedrose text-[10px] font-semibold tracking-[0.12em] uppercase rounded-full shadow-sm">
-              Personalizable
+            <span className="px-2 sm:px-3 py-1 bg-pearl/95 text-mutedrose text-[9px] sm:text-[10px] font-semibold tracking-[0.1em] uppercase rounded-full shadow-sm">
+              Custom
             </span>
           )}
         </div>
@@ -61,13 +61,13 @@ export default function ProductCard({ product, onQuickView }: Props) {
           onClick={() => toggleWishlist(product.id)}
           aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
           aria-pressed={wished}
-          className={`absolute top-3 right-3 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${
             wished
               ? 'bg-dusty text-white scale-100'
               : 'bg-pearl/90 text-espresso/70 hover:bg-dusty hover:text-white'
           }`}
         >
-          <Heart size={18} className={wished ? 'fill-current' : ''} />
+          <Heart size={16} className={wished ? 'fill-current sm:w-[18px] sm:h-[18px]' : 'sm:w-[18px] sm:h-[18px]'} />
         </button>
 
         {/* Hover actions */}
@@ -89,31 +89,34 @@ export default function ProductCard({ product, onQuickView }: Props) {
         </div>
       </div>
 
-      <div className="p-4 sm:p-5">
-        <p className="text-[11px] tracking-[0.18em] uppercase text-mutedrose/80 font-medium mb-1.5">{product.category}</p>
-        <h3 className="font-heading text-lg text-espresso leading-snug mb-2 min-h-[3.2rem] line-clamp-2">
+      <div className="p-3 sm:p-5">
+        <p className="text-[10px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.18em] uppercase text-mutedrose/80 font-medium mb-1 sm:mb-1.5 truncate">{product.category}</p>
+        <h3 className="font-heading text-[15px] sm:text-lg text-espresso leading-snug mb-1.5 sm:mb-2 min-h-[2.6rem] sm:min-h-[3.2rem] line-clamp-2">
           {product.name}
         </h3>
-        <div className="flex items-center gap-2">
-          <span className="text-base font-semibold text-espresso">{formatPrice(product.price)}</span>
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <span className="text-sm sm:text-base font-semibold text-espresso">{formatPrice(product.price)}</span>
           {product.originalPrice && (
-            <span className="text-sm text-espresso/40 line-through">{formatPrice(product.originalPrice)}</span>
+            <span className="text-xs sm:text-sm text-espresso/40 line-through">{formatPrice(product.originalPrice)}</span>
           )}
         </div>
 
         {/* Mobile actions */}
-        <div className="mt-4 flex gap-2 sm:hidden">
+        <div className="mt-3 sm:mt-4 flex gap-1.5 sm:gap-2 sm:hidden">
           <button
             onClick={() => onQuickView(product)}
-            className="flex-1 border border-taupe/60 text-espresso py-2.5 rounded-full text-xs font-medium hover:bg-blush transition-colors"
+            className="flex-1 border border-taupe/60 text-espresso py-2 sm:py-2.5 rounded-full text-[11px] font-medium hover:bg-blush transition-colors"
+            aria-label={`Quick view ${product.name}`}
           >
-            Quick View
+            View
           </button>
           <button
             onClick={() => addToCart(product.id)}
-            className="flex-1 bg-dusty text-white py-2.5 rounded-full text-xs font-medium hover:bg-mutedrose transition-colors"
+            className="flex-1 bg-dusty text-white py-2 sm:py-2.5 rounded-full text-[11px] font-medium hover:bg-mutedrose transition-colors inline-flex items-center justify-center gap-1"
+            aria-label={`Add ${product.name} to bag`}
           >
-            Add to Bag
+            <ShoppingBag size={13} />
+            <span>Add</span>
           </button>
         </div>
       </div>
