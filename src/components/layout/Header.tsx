@@ -98,7 +98,12 @@ export default function Header() {
             </button>
 
             {/* Logo */}
-            <Link to="/" className="min-w-0 flex-shrink group" aria-label="NarneeStudio home">
+            <Link
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="min-w-0 flex-shrink group"
+              aria-label="NarneeStudio home"
+            >
               <div className="flex flex-col leading-none min-w-0">
                 <span className="font-heading text-[22px] sm:text-[28px] tracking-tight text-espresso group-hover:text-mutedrose transition-colors duration-300 truncate">
                   Narnee<span className="text-dusty">Studio</span>
