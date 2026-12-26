@@ -48,9 +48,9 @@ export default function DiscountOffers() {
 
         <div className="overflow-hidden">
           <div
-            className="flex gap-4 sm:gap-5 w-max pr-4 sm:pr-5"
+            className="flex gap-4 sm:gap-5 w-max pr-4 sm:pr-5 animate-marquee"
             style={{
-              animation: 'marquee 70s linear infinite',
+              animationDuration: '70s',
               animationPlayState: paused ? 'paused' : 'running',
             }}
           >
