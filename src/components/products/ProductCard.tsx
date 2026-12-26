@@ -71,7 +71,7 @@ export default function ProductCard({ product, onQuickView }: Props) {
         </button>
 
         {/* Hover actions (desktop) */}
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hidden lg:block">
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 hidden xl:block">
           <div className="flex gap-2">
             <button
               onClick={() => onQuickView(product)}
@@ -102,7 +102,7 @@ export default function ProductCard({ product, onQuickView }: Props) {
         </div>
 
         {/* Mobile/tablet actions */}
-        <div className="mt-3 sm:mt-4 flex gap-1.5 sm:gap-2 lg:hidden">
+        <div className="mt-3 sm:mt-4 flex gap-1.5 sm:gap-2 xl:hidden">
           <button
             onClick={() => onQuickView(product)}
             className="flex-1 border border-taupe/60 text-espresso py-2 sm:py-2.5 rounded-full text-[11px] font-medium hover:bg-blush transition-colors"
