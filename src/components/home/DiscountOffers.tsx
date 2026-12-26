@@ -50,7 +50,7 @@ export default function DiscountOffers() {
           <div
             className="flex gap-4 sm:gap-5 w-max pr-4 sm:pr-5"
             style={{
-              animation: 'marquee 38s linear infinite',
+              animation: 'marquee 70s linear infinite',
               animationPlayState: paused ? 'paused' : 'running',
             }}
           >
