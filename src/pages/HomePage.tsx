@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import HeroSection from '../components/home/HeroSection';
+import DiscountOffers from '../components/home/DiscountOffers';
 import CategorySection from '../components/home/CategorySection';
 import FeaturedProducts from '../components/home/FeaturedProducts';
 import OccasionSection from '../components/home/OccasionSection';
@@ -20,6 +21,7 @@ export default function HomePage() {
       transition={{ duration: 0.35 }}
     >
       <HeroSection />
+      <DiscountOffers />
       <CategorySection />
       <FeaturedProducts />
       <OccasionSection />
