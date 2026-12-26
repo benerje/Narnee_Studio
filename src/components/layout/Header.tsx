@@ -76,7 +76,7 @@ export default function Header() {
   return (
     <header ref={headerRef} className="sticky top-0 z-50">
       {/* Announcement bar */}
-      <div className="bg-powder text-espresso text-center text-xs sm:text-sm py-2.5 px-4 tracking-wide">
+      <div className="bg-powder text-espresso text-center text-[11px] sm:text-sm py-2 sm:py-2.5 px-3 sm:px-4 tracking-wide">
         <span className="inline-flex items-center gap-2">
           <span className="hidden sm:inline text-dusty">✦</span>
           Discover Something Beautiful – Handmade With Love.
@@ -85,11 +85,11 @@ export default function Header() {
       </div>
 
       <div className={`bg-pearl/95 backdrop-blur-md border-b border-taupe/30 transition-shadow duration-300 ${scrolled ? 'shadow-soft' : ''}`}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
             {/* Mobile menu button */}
             <button
-              className="lg:hidden p-2 -ml-2 text-espresso hover:text-mutedrose transition-colors"
+              className="lg:hidden p-2 -ml-2 text-espresso hover:text-mutedrose transition-colors flex-shrink-0"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
               aria-expanded={mobileOpen}
@@ -98,12 +98,12 @@ export default function Header() {
             </button>
 
             {/* Logo */}
-            <Link to="/" className="flex-shrink-0 group" aria-label="NarneeStudio home">
-              <div className="flex flex-col leading-none">
-                <span className="font-heading text-2xl sm:text-[28px] tracking-tight text-espresso group-hover:text-mutedrose transition-colors duration-300">
+            <Link to="/" className="min-w-0 flex-shrink group" aria-label="NarneeStudio home">
+              <div className="flex flex-col leading-none min-w-0">
+                <span className="font-heading text-[22px] sm:text-[28px] tracking-tight text-espresso group-hover:text-mutedrose transition-colors duration-300 truncate">
                   Narnee<span className="text-dusty">Studio</span>
                 </span>
-                <span className="text-[9px] sm:text-[10px] tracking-[0.28em] uppercase text-espresso/60 mt-1 font-body">
+                <span className="text-[8px] sm:text-[10px] tracking-[0.16em] sm:tracking-[0.28em] uppercase text-espresso/60 mt-1 font-body truncate">
                   Where Creativity Finds a Home
                 </span>
               </div>
@@ -138,10 +138,10 @@ export default function Header() {
             </nav>
 
             {/* Actions */}
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-0.5 sm:gap-2 flex-shrink-0">
               <button
                 onClick={() => setSearchOpen((v) => !v)}
-                className="p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all"
+                className="p-2 sm:p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all"
                 aria-label="Search"
                 aria-expanded={searchOpen}
               >
@@ -149,24 +149,24 @@ export default function Header() {
               </button>
               <Link
                 to="/wishlist"
-                className="p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all relative"
+                className="p-2 sm:p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all relative"
                 aria-label={`Wishlist, ${wishlist.length} items`}
               >
                 <Heart size={20} />
                 {wishlist.length > 0 && (
-                  <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+                  <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
                     {wishlist.length}
                   </span>
                 )}
               </Link>
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all relative"
+                className="p-2 sm:p-2.5 text-espresso/80 hover:text-mutedrose hover:bg-blush rounded-full transition-all relative"
                 aria-label={`Shopping bag, ${cartCount} items`}
               >
                 <ShoppingBag size={20} />
                 {cartCount > 0 && (
-                  <span className="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
+                  <span className="absolute top-0.5 right-0.5 sm:top-1 sm:right-1 min-w-[18px] h-[18px] px-1 bg-dusty text-white text-[10px] font-semibold rounded-full flex items-center justify-center">
                     {cartCount}
                   </span>
                 )}
