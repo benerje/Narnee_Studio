@@ -29,7 +29,7 @@ export default function CategorySection() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7">
           {categories.map((cat, index) => (
             <motion.div
               key={cat.id}
@@ -40,7 +40,7 @@ export default function CategorySection() {
             >
               <Link
                 to={`/category/${cat.slug}`}
-                className="group block relative rounded-3xl overflow-hidden bg-powder aspect-[4/5] shadow-card hover:shadow-lifted transition-all duration-500"
+                className="group block relative rounded-2xl sm:rounded-3xl overflow-hidden bg-powder aspect-[3/4] sm:aspect-[4/5] shadow-card hover:shadow-lifted transition-all duration-500"
               >
                 <img
                   src={cat.image}
@@ -48,18 +48,19 @@ export default function CategorySection() {
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-espresso/75 via-espresso/20 to-transparent" />
-                <div className="absolute inset-0 p-6 sm:p-7 flex flex-col justify-end">
-                  <p className="text-pearl/75 text-xs tracking-[0.2em] uppercase mb-2">
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso/80 via-espresso/20 to-transparent" />
+                <div className="absolute inset-0 p-3 sm:p-6 lg:p-7 flex flex-col justify-end">
+                  <p className="text-pearl/75 text-[9px] sm:text-xs tracking-[0.16em] sm:tracking-[0.2em] uppercase mb-1 sm:mb-2">
                     {cat.subcategories.length} {cat.subcategories.length === 1 ? 'Collection' : 'Collections'}
                   </p>
-                  <h3 className="font-heading text-2xl sm:text-3xl text-pearl mb-2">{cat.name}</h3>
-                  <p className="text-pearl/80 text-sm leading-relaxed max-w-xs mb-5 line-clamp-2">
+                  <h3 className="font-heading text-base sm:text-2xl lg:text-3xl text-pearl mb-1 sm:mb-2 leading-tight">{cat.name}</h3>
+                  <p className="text-pearl/80 text-[11px] sm:text-sm leading-relaxed max-w-xs mb-2 sm:mb-5 line-clamp-2 hidden min-[420px]:block sm:block">
                     {cat.description}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-pearl group-hover:gap-3 transition-all">
-                    Explore Collection
-                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                  <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-sm font-medium text-pearl group-hover:gap-3 transition-all">
+                    <span className="hidden sm:inline">Explore Collection</span>
+                    <span className="sm:hidden">Explore</span>
+                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1 sm:w-4 sm:h-4" />
                   </span>
                 </div>
               </Link>
