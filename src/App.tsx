@@ -1,6 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { useLayoutEffect } from 'react';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import CartDrawer from './components/layout/CartDrawer';
@@ -14,15 +13,17 @@ import InfoPage from './pages/InfoPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (hash) {
-      setTimeout(() => {
+      const timeout = window.setTimeout(() => {
         const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 0);
-      return;
+      return () => window.clearTimeout(timeout);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Reset instantly on route changes so the new page never opens partway down.
+    // "instant" bypasses the global `scroll-behavior: smooth` in index.css.
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
   return null;
 }
@@ -35,22 +36,20 @@ export default function App() {
       <Header />
       <CartDrawer />
       <Toasts />
-      <AnimatePresence mode="sync">
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/shop" element={<ShopPage />} />
-          <Route path="/category/:slug" element={<CategoryPage />} />
-          <Route path="/wishlist" element={<WishlistPage />} />
-          <Route path="/contact" element={<InfoPage page="contact" />} />
-          <Route path="/faqs" element={<InfoPage page="faqs" />} />
-          <Route path="/shipping" element={<InfoPage page="shipping" />} />
-          <Route path="/returns" element={<InfoPage page="returns" />} />
-          <Route path="/our-story" element={<InfoPage page="our-story" />} />
-          <Route path="/privacy-policy" element={<InfoPage page="privacy" />} />
-          <Route path="/terms" element={<InfoPage page="terms" />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </AnimatePresence>
+      <Routes location={location}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/shop" element={<ShopPage />} />
+        <Route path="/category/:slug" element={<CategoryPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="/contact" element={<InfoPage page="contact" />} />
+        <Route path="/faqs" element={<InfoPage page="faqs" />} />
+        <Route path="/shipping" element={<InfoPage page="shipping" />} />
+        <Route path="/returns" element={<InfoPage page="returns" />} />
+        <Route path="/our-story" element={<InfoPage page="our-story" />} />
+        <Route path="/privacy-policy" element={<InfoPage page="privacy" />} />
+        <Route path="/terms" element={<InfoPage page="terms" />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
       <Footer />
     </div>
   );
